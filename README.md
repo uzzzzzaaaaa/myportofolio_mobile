@@ -50,3 +50,53 @@ samples, guidance on mobile development, and a full API reference.
 Dokumentasi: Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 7. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
 
 Berikut log percakapan saya dengan Gemini: https://share.gemini.google/eQjSgfGTkWnP
+
+### Tugas 8
+
+1. push() nambah halaman baru di atas halaman sekarang, jadi masih bisa balik. pushReplacement() ganti halaman sekarang dengan yang baru, jadi nggak bisa balik. pop() nutup halaman paling atas dan balik ke sebelumnya. Buat buka formulir dari kartu aksi pakai push() biar user bisa batal. Opsi Home di drawer pakai pushReplacement() ke MyHomePage supaya langsung balik ke beranda tanpa numpuk halaman.
+
+2. Scaffold, AppBar, dan Drawer dipakai di tiap halaman, jadi struktur dan menu navigasinya selalu sama. Contohnya, AppBar di beranda dan formulir sama-sama pakai Theme.of(context).colorScheme.primary, jadi warnanya seragam.
+
+3. Padding dan SizedBox ngasih jarak biar form nggak mepet dan rapi. SingleChildScrollView bikin form bisa di-scroll kalau layar sempit atau keyboard muncul, jadi nggak overflow.
+
+4. GlobalKey<FormState> dipakai buat ngakses form dan manggil validate(). validator ngecek isi tiap field dan ngasih pesan error kalau salah. validate() jalanin semua validator, dan data disimpan kalau hasilnya true. Contoh yang ditolak: nama dikosongin atau harga diisi "abc". Jenis input atau keyboard aja belum cukup karena user masih bisa paste teks sembarang atau ngosongin field.
+
+## Dokumentasi
+
+Deskripsi Proyek dan Setup:
+
+# MyPortfolio Mobile
+
+Aplikasi mobile portofolio pribadi berbasis Flutter buat nampilin profil, proyek, sekaligus pengalaman saya.
+Proyek ini dikembangin bertahap untuk tugas mata kuliah Pemrograman Berbasis Platform (PBP).
+
+### Progres Mingguan
+
+Tugas 7 : Bikin halaman utama (`MyHomePage`) berisi kartu identitas (`InfoCard`: NPM, Nama, Kelas) dan tombol menu berwarna (`ItemCard`) yang munculin `SnackBar` pas diklik.
+
+Tugas 8 : Nambahin menu navigasi samping (`LeftDrawer`), ngerapihin struktur folder (`screens` & `widgets`), serta bikin halaman form Tambah Proyek dan Tambah Pengalaman lengkap dengan validasi input, date picker, dan dialog ringkasan data (`AlertDialog`).
+
+## Cara Setup & Jalanin Proyek
+
+Pastikan laptop kamu udah terpasang Flutter SDK dan Git, lalu ikuti langkah berikut:
+
+## Clone repositori ini:
+
+buka terminal dan jalankan perintah:
+
+git clone <url-repo-github-kamu>
+cd myportofolio_mobile
+
+## Install semua dependencies:
+
+flutter pub get
+
+## Jalanin aplikasinya (lewat Chrome atau emulator Android):
+
+flutter run -d chrome
+
+## AI Disclosure:
+
+Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 7. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
+
+Berikut log percakapan saya dengan Gemini: https://share.gemini.google/S856NmeFP1Md
