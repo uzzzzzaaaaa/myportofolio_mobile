@@ -99,7 +99,7 @@ flutter run -d chrome
 
 ## AI Disclosure:
 
-Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 7. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
+Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 8. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
 
 Berikut log percakapan saya dengan Gemini: https://share.gemini.google/S856NmeFP1Md
 
@@ -111,6 +111,12 @@ Berikut log percakapan saya dengan Gemini: https://share.gemini.google/S856NmeFP
 
 3. SessionAuthentication pakai cookie sesi yang otomatis dikirim browser, jadi cocok buat web dan butuh token CSRF. TokenAuthentication pakai token di header Authorization, nggak bergantung cookie, dan nggak kena masalah CSRF. Aplikasi mobile nggak punya mekanisme cookie dan CSRF seperti browser, jadi token lebih simpel dan cocok. SessionAuthentication tetap diaktifkan di backend karena halaman web Django, admin, dan browsable API masih butuh login berbasis sesi.
 
-4. Job build manggil workflow reusable very_good_workflows (flutter_package.yml). Sebelum cek, dia jalanin build_runner dulu buat generate file _.g.dart. Di balik layar, very_good_workflows biasanya ngecek format kode, flutter analyze, dan jalanin test dengan coverage (di sini min_coverage: 0, jadi nggak ada batas minimum, dan file _.g.dart dikecualikan dari coverage). Job build_apk jalan setelah build lolos (needs: build). Dia checkout kode, install Flutter, pub get, generate kode lagi, build APK release dengan API_BASE_URL dari variabel repo, lalu upload APK-nya sebagai artifact.
+4. Job build manggil workflow reusable very*good_workflows (flutter_package.yml). Sebelum cek, dia jalanin build_runner dulu buat generate file *.g.dart. Di balik layar, very*good_workflows biasanya ngecek format kode, flutter analyze, dan jalanin test dengan coverage (di sini min_coverage: 0, jadi nggak ada batas minimum, dan file *.g.dart dikecualikan dari coverage). Job build_apk jalan setelah build lolos (needs: build). Dia checkout kode, install Flutter, pub get, generate kode lagi, build APK release dengan API_BASE_URL dari variabel repo, lalu upload APK-nya sebagai artifact.
 
 File \*.g.dart masuk .gitignore karena itu hasil generate yang bisa dibuat ulang kapan aja, jadi nggak perlu disimpan di repo biar nggak bikin konflik. CI tetap bisa analisis dan build karena kedua job menjalankan dart run build_runner build sebelum langkah lainnya.
+
+## AI Disclosure:
+
+Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 9. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
+
+Berikut log percakapan saya dengan Gemini: https://share.gemini.google/whNpPTxphgsV
