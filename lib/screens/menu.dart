@@ -1,23 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:myportofolio_mobile/widgets/project_card.dart';
+import 'package:provider/provider.dart';
 
 class MyHomePage extends StatelessWidget {
-  MyHomePage({super.key});
+  const MyHomePage({super.key});
 
-  final String npm = "2506622840";
-  final String nama = "Hudzaifah";
-  final String kelas = "PBP F";
-
-  final List<ItemHomepage> items = [
-    ItemHomepage("Lihat Proyek", Icons.folder, Colors.blue),
-    ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
-    ItemHomepage("Tambah Pengalaman", Icons.work_history, Colors.orange),
-    ItemHomepage("Logout", Icons.logout, Colors.red),
-  ];
+  final String npm = '2506622840';
+  final String nama = 'Hudzaifah';
+  final String kelas = 'PBP F';
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
+
+    final List<ItemHomepage> items = [
+      ItemHomepage('Lihat Proyek', Icons.folder, Colors.blue),
+      ItemHomepage('Lihat Pengalaman', Icons.work, Colors.purple),
+      ItemHomepage('Tambah Proyek', Icons.add_circle, Colors.green),
+      ItemHomepage('Tambah Pengalaman', Icons.work_history, Colors.orange),
+      isLoggedIn
+          ? ItemHomepage('Logout', Icons.logout, Colors.red)
+          : ItemHomepage('Login', Icons.login, Colors.teal),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(

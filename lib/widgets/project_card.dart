@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
+import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:provider/provider.dart';
 
 class ItemCard extends StatelessWidget {
   final ItemHomepage item;
@@ -14,29 +19,43 @@ class ItemCard extends StatelessWidget {
       color: item.color,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        onTap: () {
-          // Memunculkan SnackBar ketika diklik
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text("Kamu telah menekan tombol ${item.name}!"),
-              ),
-            );
-
-          // Navigate ke halaman yang sesuai
-          if (item.name == "Tambah Proyek") {
+        borderRadius: BorderRadius.circular(12),
+        onTap: () async {
+          if (item.name == 'Lihat Proyek') {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProjectFormPage()),
+              MaterialPageRoute(builder: (_) => const ProjectListScreen()),
             );
-          } else if (item.name == "Tambah Pengalaman") {
+          } else if (item.name == 'Lihat Pengalaman') {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const ExperienceFormPage(),
-              ),
+              MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
             );
+          } else if (item.name == 'Tambah Proyek') {
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProjectFormPage()),
+            );
+          } else if (item.name == 'Tambah Pengalaman') {
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ExperienceFormPage()),
+            );
+          } else if (item.name == 'Login') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            );
+          } else if (item.name == 'Logout') {
+            await context.read<AuthState>().logout();
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Berhasil logout!')));
           }
         },
         child: Container(

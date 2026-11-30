@@ -1,3 +1,5 @@
+[![CI](https://github.com/uzzzzzaaaaa/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/uzzzzzaaaaa/myportofolio_mobile/actions/workflows/main.yaml)
+
 # myportofolio_mobile
 
 A new Flutter project.
@@ -100,3 +102,15 @@ flutter run -d chrome
 Saya menggunakan AI Gemini 4 Hydrogen untuk membantu saya mengerjakan Tugas 7. Terutama saat saya mentok dengan error dan bingung untuk mencari letak error nya.
 
 Berikut log percakapan saya dengan Gemini: https://share.gemini.google/S856NmeFP1Md
+
+### Assignment 9
+
+1. @JsonSerializable(fieldRename: FieldRename.snake) bikin konversi model ke JSON dan sebaliknya otomatis, dan nama field-nya (misal projectName) langsung jadi snake_case (project_name) sesuai backend Django. @JsonKey(includeToJson: false) dipakai buat field yang nggak boleh ikut dikirim, misal id atau field read-only. Kalau pakai Map<String, dynamic> mentah, kita bisa salah ketik key ("projectname" bukan "project_name") dan baru ketahuan pas runtime karena server nolak atau datanya diam-diam hilang. Dengan model ini, kesalahan kayak gitu ketahuan lebih awal.
+
+2. Kalau Future dibuat langsung di dalam build(), setiap rebuild (misal karena setState atau keyboard muncul) bakal bikin request baru, jadi loading ulang terus dan boros request. Dengan inisialisasi di initState(), request cuma jalan sekali. ApiClient sebaiknya melempar ApiException karena kalau balikin null, kita nggak tahu penyebabnya (401, 404, atau 500) dan UI gampang crash karena lupa ngecek null. Dengan exception, error bisa ditangkap dan ditampilkan lewat snapshot.hasError, lengkap dengan status code dan pesannya.
+
+3. SessionAuthentication pakai cookie sesi yang otomatis dikirim browser, jadi cocok buat web dan butuh token CSRF. TokenAuthentication pakai token di header Authorization, nggak bergantung cookie, dan nggak kena masalah CSRF. Aplikasi mobile nggak punya mekanisme cookie dan CSRF seperti browser, jadi token lebih simpel dan cocok. SessionAuthentication tetap diaktifkan di backend karena halaman web Django, admin, dan browsable API masih butuh login berbasis sesi.
+
+4. Job build manggil workflow reusable very_good_workflows (flutter_package.yml). Sebelum cek, dia jalanin build_runner dulu buat generate file _.g.dart. Di balik layar, very_good_workflows biasanya ngecek format kode, flutter analyze, dan jalanin test dengan coverage (di sini min_coverage: 0, jadi nggak ada batas minimum, dan file _.g.dart dikecualikan dari coverage). Job build_apk jalan setelah build lolos (needs: build). Dia checkout kode, install Flutter, pub get, generate kode lagi, build APK release dengan API_BASE_URL dari variabel repo, lalu upload APK-nya sebagai artifact.
+
+File \*.g.dart masuk .gitignore karena itu hasil generate yang bisa dibuat ulang kapan aja, jadi nggak perlu disimpan di repo biar nggak bikin konflik. CI tetap bisa analisis dan build karena kedua job menjalankan dart run build_runner build sebelum langkah lainnya.
